@@ -1,0 +1,53 @@
+/* 菜谱 PWA — minimal service worker for PWA install.
+   Network-first for the app shell only. Everything else
+   (recipes.json / ingredients.json, covers/, GitHub sync API)
+   bypasses the worker so recipe data and sync are never served stale. */
+const CACHE = "recipes-shell-v1";
+const SHELL = ["./", "index.html", "manifest.webmanifest",
+  "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "apple-touch-icon.png"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  const path = url.pathname;
+  const isShell = req.mode === "navigate" ||
+    path.endsWith("/") || path.endsWith("/index.html") ||
+    path.endsWith("/manifest.webmanifest") ||
+    path.endsWith("/icon-192.png") || path.endsWith("/icon-512.png") ||
+    path.endsWith("/icon-maskable-512.png") ||
+    path.endsWith("/apple-touch-icon.png");
+  if (!isShell) return;
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then((hit) => hit || caches.match("index.html")))
+  );
+});
