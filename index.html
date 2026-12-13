@@ -320,6 +320,7 @@
         var ov = overrides[r.id];
         if (!ov) return r;
         var c = JSON.parse(JSON.stringify(r));
+        if (ov.name) c.name = ov.name;
         if (ov.ingredient_groups) c.ingredient_groups = ov.ingredient_groups;
         if (ov.prep) c.prep = ov.prep;
         if (ov.steps) c.steps = ov.steps;
@@ -329,6 +330,31 @@
         return c;
       }
 
+      /* dish renames live in overrides; ingredients' used_in still holds the old
+         name until sync, so map it wherever dish names are shown or uploaded */
+      function dishRenameMap() {
+        var m = {};
+        DATA.recipes.forEach(function (r) {
+          var ov = overrides[r.id];
+          if (ov && ov.name && ov.name !== r.name) m[r.name] = ov.name;
+        });
+        return m;
+      }
+      function renamedIngredients() {
+        var m = dishRenameMap();
+        return DATA.ingredients.map(function (e) {
+          var c = JSON.parse(JSON.stringify(e));
+          if (Array.isArray(c.used_in)) {
+            var seen = {}, out = [];
+            c.used_in.forEach(function (d) {
+              var n = m[d] || d;
+              if (!seen[n]) { seen[n] = 1; out.push(n); }
+            });
+            c.used_in = out;
+          }
+          return c;
+        });
+      }
       function allRecipes() { return DATA.recipes.map(applyOverride).concat(customRecipes); }
       function recipeById(id) {
         var rs = allRecipes();
@@ -597,7 +623,7 @@
         return rows;
       }
       function allRows() {
-        return DATA.ingredients.map(function (e) {
+        return renamedIngredients().map(function (e) {
           return { name: e.name, store: e.store, category: e.category, dishes: e.used_in || [] };
         });
       }
@@ -702,6 +728,7 @@
         var f = editState;
         if (!f) { go("list"); return; }
         var html = '<div class="row-between"><h2 class="page-title font-dish">编辑 · ' + esc(f.name) + "</h2></div>";
+        html += '<label class="f-label" for="ed-name">菜名</label><input class="f-input" id="ed-name" value="' + esc(f.name) + '" />';
         f.groups.forEach(function (g, gi) {
           html += '<label class="f-label" for="ed-group-' + gi + '">' + esc(g.title || "材料") + '（一行一样）</label>' +
             '<textarea class="f-area" id="ed-group-' + gi + '" rows="' + Math.max(3, g.text.split("\n").length + 1) + '">' + esc(g.text) + "</textarea>";
@@ -723,6 +750,7 @@
         app.innerHTML = html;
 
         function grab() {
+          f.name = document.getElementById("ed-name").value;
           f.groups.forEach(function (g, gi) { g.text = document.getElementById("ed-group-" + gi).value; });
           f.prep = document.getElementById("ed-prep").value;
           f.steps = document.getElementById("ed-steps").value;
@@ -752,6 +780,10 @@
         document.getElementById("ed-cancel").addEventListener("click", function () { state.detailId = f.id; go("detail"); });
         document.getElementById("ed-save").addEventListener("click", function () {
           grab();
+          f.name = String(f.name || "").trim();
+          if (!f.name) { f.error = "菜名不能为空"; renderEdit(); return; }
+          var dup = allRecipes().some(function (r) { return r.id !== f.id && r.name === f.name; });
+          if (dup) { f.error = "已经有一道叫「" + f.name + "」的菜了，换个名字吧"; renderEdit(); return; }
           var groups = f.groups.map(function (g) {
             var pool = g.orig.slice();
             var items = linesOf(g.text, false).map(function (line) {
@@ -770,6 +802,7 @@
           if (f.custom) {
             for (var i = 0; i < customRecipes.length; i++) {
               if (customRecipes[i].id === f.id) {
+                customRecipes[i].name = f.name;
                 customRecipes[i].ingredient_groups = groups;
                 customRecipes[i].prep = prep;
                 customRecipes[i].steps = steps;
@@ -780,6 +813,7 @@
             saveCustom();
           } else {
             var ov = overrides[f.id] || {};
+            ov.name = f.name;
             ov.ingredient_groups = groups;
             ov.prep = prep;
             ov.steps = steps;
@@ -930,7 +964,7 @@
           });
         }).then(function (putR) {
           var newShaR = putR && putR.content ? putR.content.sha : null;
-          var bodyI = { message: "从菜谱 App 同步食材表", content: b64EncodeUnicode(JSON.stringify(DATA.ingredients, null, 2)), branch: GH_BRANCH };
+          var bodyI = { message: "从菜谱 App 同步食材表", content: b64EncodeUnicode(JSON.stringify(renamedIngredients(), null, 2)), branch: GH_BRANCH };
           if (remoteShaI) bodyI.sha = remoteShaI;
           return ghRequest("ingredients.json", "PUT", bodyI, token).then(function (p) {
             if (!p.ok) throw new Error("菜谱已同步，但 ingredients.json 写入失败（HTTP " + p.status + "）。");
@@ -942,6 +976,7 @@
           /* fold local changes into the in-memory base, then clear them */
           DATA.recipes = DATA.recipes.map(applyOverride).map(cleanRecipeForSync)
             .concat(customRecipes.map(cleanRecipeForSync));
+          DATA.ingredients = renamedIngredients();
           overrides = {};
           saveOverrides();
           customRecipes = [];
