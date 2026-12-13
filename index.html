@@ -103,8 +103,6 @@
 
       /* detail */
       .back { color: var(--accent); font-size: 14px; margin-bottom: 12px; }
-      .detail-cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-      .detail-cover-ph { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); }
       .detail-name { margin: 16px 0 0; font-size: 24px; font-weight: 600; }
       .tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
       .tag {
@@ -470,7 +468,6 @@
         var r = recipeById(state.detailId);
         if (!r) { go("list"); return; }
         var html = '<button type="button" class="back" id="btn-back">← 返回</button>';
-        html += coverHTML(r, "detail-cover");
         html += '<h2 class="detail-name font-dish">' + esc(r.name) + (r.custom ? ' <span class="tag">自建</span>' : "") + (hasOverride(r.id) ? '<span class="unsync">未同步</span>' : "") + "</h2>";
         html += tagRow(r.tags);
         html += '<div class="action-row"><button type="button" class="btn-accent" id="btn-plan">加入本周计划</button><button type="button" class="btn-ghost" id="btn-edit">编辑</button></div>';
