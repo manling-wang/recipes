@@ -18,13 +18,13 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #faf6ef;
-        --surface: #fffdf9;
-        --text: #2e2620;
-        --dim: #8a7a6a;
-        --border: #eadfd0;
-        --accent: #c2501e;
-        --accent-soft: #f0e6d8;
+        --bg: #f8f1e6;
+        --surface: #fffaf2;
+        --text: #33271c;
+        --dim: #93806c;
+        --border: #e9d8c2;
+        --accent: #b57c4e;
+        --accent-soft: #f5e7d4;
         --radius: 14px;
         --font-scale: 1;
       }
@@ -35,7 +35,7 @@
           --text: #f2e9dd;
           --dim: #a89880;
           --border: #3a3027;
-          --accent: #e2703a;
+          --accent: #d69a68;
           --accent-soft: #2c241c;
         }
       }
@@ -247,6 +247,78 @@
       nav.tabbar .inner { max-width: 672px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; }
       nav.tabbar button { padding: 14px 0; font-size: 14px; font-weight: 500; color: var(--dim); }
       nav.tabbar button.on { color: var(--accent); }
+
+      /* ===== preview 2026-12-28: cook log / fridge / settings ===== */
+      nav.tabbar .inner { grid-template-columns: repeat(5, 1fr); }
+      nav.tabbar button { padding: 13px 0; font-size: 13px; }
+      .badge-cooked {
+        position: absolute; top: 8px; right: 8px; background: var(--accent); color: #fff;
+        font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      }
+      .sync-pill {
+        display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--dim); white-space: nowrap;
+      }
+      .sync-pill.ok { color: var(--accent); border-color: var(--accent); }
+      .log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .log-sub { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
+      .log-list { margin-top: 14px; }
+      .log-item { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+      .log-item:first-child { border-top: 0; padding-top: 4px; }
+      .log-photo { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: var(--accent-soft); }
+      .log-body { flex: 1; min-width: 0; }
+      .log-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .log-date { font-size: 14px; font-weight: 600; }
+      .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; }
+      .stars .off { color: var(--border); }
+      .log-note { margin: 6px 0 0; font-size: 14px; line-height: 1.65; white-space: pre-line; }
+      .log-ops { display: flex; gap: 14px; margin-top: 8px; }
+      .log-ops button { font-size: 13px; color: var(--dim); padding: 4px 0; }
+      .star-pick { display: flex; gap: 4px; margin-top: 8px; }
+      .star-pick button { font-size: 30px; line-height: 1; color: var(--border); padding: 4px; }
+      .star-pick button.on { color: var(--accent); }
+      .fridge-actions { display: flex; gap: 8px; margin-top: 14px; }
+      .fridge-actions .btn-accent, .fridge-actions .btn-ghost { flex: 1; padding: 11px 8px; font-size: 14px; text-align: center; }
+      .eat-first { margin-top: 20px; background: var(--accent-soft); border-radius: var(--radius); padding: 14px; }
+      .eat-first h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+      .eat-first .hint { margin: 4px 0 0; font-size: 12px; color: var(--dim); }
+      .fridge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+      @media (min-width: 560px) { .fridge-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .fridge-item { position: relative; background: var(--surface); border-radius: var(--radius); padding: 12px; box-shadow: 0 1px 3px rgba(46,38,32,.08); }
+      .fridge-item .fname { margin: 0; font-size: 15px; font-weight: 600; padding-right: 44px; }
+      .fridge-item .fmeta { margin: 4px 0 0; font-size: 12px; color: var(--dim); line-height: 1.6; }
+      .days-badge {
+        position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 600;
+        padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--dim);
+      }
+      .days-badge.soon { background: var(--accent); color: #fff; }
+      .days-badge.over { background: #8c2b12; color: #fff; }
+      .fridge-ops { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+      .fridge-ops button { font-size: 13px; color: var(--dim); padding: 4px 0; }
+      .fridge-ops button.primary { color: var(--accent); font-weight: 600; }
+      .have-badge {
+        display: inline-block; margin-left: 8px; padding: 1px 8px; vertical-align: 2px;
+        border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+        font-size: 11px; font-weight: 600; white-space: nowrap;
+      }
+      .manual-add { display: flex; gap: 8px; margin-top: 14px; }
+      .manual-add .f-input { margin-top: 0; flex: 1; }
+      .manual-add .btn-accent { padding: 10px 18px; font-size: 14px; }
+      .rec-row { background: var(--surface); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+      .rec-top { display: flex; align-items: center; gap: 10px; }
+      .rec-top input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+      .rec-top .f-input { margin-top: 0; flex: 1; font-weight: 600; }
+      .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+      .rec-grid label { font-size: 12px; color: var(--dim); display: block; }
+      .rec-grid .f-input, .rec-grid select.f-input { margin-top: 4px; padding: 8px 10px; font-size: 14px; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+      .settings-block { margin-top: 28px; }
+      .settings-block h3 { margin: 0; font-size: 17px; font-weight: 600; }
+      .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+      .btn-row .btn-accent, .btn-row .btn-ghost { flex: 1; padding: 11px 8px; font-size: 14px; text-align: center; }
+      button:active, .chip:active, .pick:active { transform: scale(.97); }
+      button, .chip, .pick { transition: transform 120ms cubic-bezier(.23,1,.32,1); }
+      @media (prefers-reduced-motion: reduce) { button, .chip, .pick { transition: none; } }
     </style>
   </head>
   <body>
@@ -256,8 +328,10 @@
     <nav class="tabbar" id="tabbar" aria-label="主导航">
       <div class="inner">
         <button type="button" data-tab="recipes">菜谱</button>
-        <button type="button" data-tab="plan">本周计划</button>
-        <button type="button" data-tab="grocery">购物清单</button>
+        <button type="button" data-tab="plan">计划</button>
+        <button type="button" data-tab="grocery">清单</button>
+        <button type="button" data-tab="fridge">冰箱</button>
+        <button type="button" data-tab="settings">设置</button>
       </div>
     </nav>
     <script>
@@ -460,8 +534,13 @@
         if (state.view === "detail") renderDetail();
         else if (state.view === "edit") renderEdit();
         else if (state.view === "add") renderForm();
+        else if (state.view === "logedit") renderLogEdit();
+        else if (state.view === "fridgeedit") renderFridgeEdit();
+        else if (state.view === "recognize") renderRecognize();
         else if (state.tab === "recipes") renderRecipes();
         else if (state.tab === "plan") renderPlan();
+        else if (state.tab === "fridge") renderFridge();
+        else if (state.tab === "settings") renderSettings();
         else renderGrocery();
         bindCoverFallbacks();
       }
@@ -487,6 +566,7 @@
           rs.forEach(function (r) {
             html += '<button type="button" class="card" data-open="' + esc(r.id) + '" aria-label="查看菜谱 ' + esc(r.name) + '">' +
               (r.custom ? '<span class="badge-custom">自建</span>' : "") +
+              (cookLogsFor(r.id).length ? '<span class="badge-cooked">做过 ' + cookLogsFor(r.id).length + ' 次</span>' : "") +
               coverHTML(r, "cover") +
               '<div class="pad"><p class="name font-dish">' + esc(r.name) + (hasOverride(r.id) ? '<span class="unsync">未同步</span>' : "") + "</p>" +
               (r.tags.length ? '<p class="tags">' + esc(r.tags.join(" · ")) + "</p>" : "") +
@@ -546,7 +626,9 @@
           r.notes.forEach(function (n) { html += "<li>" + rich(n) + "</li>"; });
           html += "</ul></section>";
         }
+        html += cookLogSectionHTML(r);
         app.innerHTML = html;
+        bindCookLog(r);
         document.getElementById("btn-back").addEventListener("click", function () { go("list"); });
         function stepFont(dir) {
           var i = FONT_SCALES.indexOf(prefs.fontScale) + dir;
@@ -575,6 +657,7 @@
             if (!Array.isArray(weekplan[day])) weekplan[day] = [];
             if (weekplan[day].indexOf(r.id) < 0) weekplan[day].push(r.id);
             savePlan();
+            touchPlan(day);
             closeSheet();
             toast("已加入" + DAYS[Number(day)] + "的计划");
           });
@@ -615,6 +698,7 @@
             arr.splice(idx, 1);
             weekplan[day] = arr;
             savePlan();
+            touchPlan(day);
             render();
           });
         });
@@ -665,7 +749,7 @@
         var rows = prefs.scope === "week" ? weekRows() : allRows();
         var total = rows.length;
         var anyChecked = rows.some(function (r) { return checks["ing::" + r.name]; });
-        var html = '<div class="row-between"><h2 class="page-title font-dish">购物清单</h2><div style="display:flex;gap:8px">' +
+        var html = '<div class="row-between"><h2 class="page-title font-dish">购物清单</h2>' + syncPillHTML() + '<div style="display:flex;gap:8px">' +
           '<button type="button" class="btn-ghost" id="btn-clear"' + (anyChecked ? "" : " disabled") + ">清空</button>" +
           '<button type="button" class="btn-ghost" id="btn-hide" aria-pressed="' + prefs.hideChecked + '">' + (prefs.hideChecked ? "显示" : "隐藏") + "</button>" +
           "</div></div>";
@@ -692,30 +776,20 @@
               var on = !!checks["ing::" + r.name];
               html += '<li><label class="g-row"><input type="checkbox" data-check="' + esc(r.name) + '"' + (on ? " checked" : "") + " />" +
                 '<span style="min-width:0;flex:1"><span class="gname' + (on ? " done" : "") + '">' + esc(r.name) + "</span>" +
+                (fridgeNames()[r.name] ? '<span class="have-badge">冰箱已有</span>' : "") +
                 (r.dishes.length ? '<span class="src">' + r.dishes.map(function (d) { return '<span class="tag">' + esc(d) + "</span>"; }).join("") + "</span>" : "") +
                 "</span></label></li>";
             });
             html += "</ul></section>";
           });
         }
-        var pendingCount = Object.keys(overrides).length;
-        var lastSyncTs = lsGetRaw("gh_last_sync");
-        html += '<section class="settings"><h3 class="font-dish">设置与同步</h3>' +
-          '<label class="f-label" for="gh-token" style="margin-top:12px">GitHub token</label>' +
-          '<input class="f-input" id="gh-token" type="password" autocomplete="off" autocapitalize="off" placeholder="粘贴 fine-grained token" value="' + esc(lsGetRaw("gh_token") || "") + '" />' +
-          '<p class="sync-note">只保存在这台手机上，他人拿不到。生成方法：GitHub → Settings → Developer settings → Fine-grained tokens，只授权 manling-wang/recipes 这一个仓库、Contents 读写权限。</p>' +
-          '<button type="button" class="btn-accent sync-btn" id="btn-sync">同步到 GitHub</button>' +
-          '<p class="sync-status">' + (pendingCount ? "有 " + pendingCount + " 道菜的修改还没同步" : "本地修改都已同步") +
-          (customRecipes.length ? " · 自建菜谱 " + customRecipes.length + " 道会一起同步" : "") +
-          (lastSyncTs ? "<br/>上次同步：" + esc(new Date(Number(lastSyncTs)).toLocaleString("zh-CN")) : "") + "</p>" +
-          '<p class="sync-status" id="sync-msg" role="status">' + esc(syncMsg) + "</p></section>";
+        html += manualSectionHTML();
         app.innerHTML = html;
-        document.getElementById("gh-token").addEventListener("change", function () {
-          lsSetRaw("gh_token", this.value.trim());
-          toast("token 已存到这台手机");
-        });
-        document.getElementById("btn-sync").addEventListener("click", function () { syncToGitHub(this); });
+        bindManualSection();
         document.getElementById("btn-clear").addEventListener("click", function () {
+          Object.keys(checks).forEach(function (k) {
+            if (k.indexOf("ing::") === 0) touchCheck(k.slice(5), false);
+          });
           checks = {};
           saveChecks();
           toast("已清空全部勾选");
@@ -737,6 +811,7 @@
             var key = "ing::" + box.getAttribute("data-check");
             if (box.checked) checks[key] = true; else delete checks[key];
             saveChecks();
+            touchCheck(box.getAttribute("data-check"), box.checked);
             render();
           });
         });
@@ -1138,6 +1213,934 @@
         });
       }
 
+      /* ================= preview 2026-12-28: shared state =================
+         Shared household state (week plan / checks / manual items / fridge /
+         cook logs) lives in one object, mirrored to localStorage and, when a
+         private-repo token is configured, synced via GitHub Contents API.
+         Merge rule: per-item last-write-wins on updatedAt; deletions are
+         tombstones (deleted:true) so they propagate instead of resurrecting. */
+      var SHARED_KEY = "caipu_shared_state";
+      var LOCATIONS = ["冷藏", "冷冻", "常温"];
+      function emptyShared() {
+        return { version: 1, plan: {}, checks: {}, manual: {}, fridge: {}, logs: {} };
+      }
+      function uid(prefix) {
+        return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      }
+      function todayStr(offsetDays) {
+        var d = new Date();
+        d.setDate(d.getDate() + (offsetDays || 0));
+        var m = String(d.getMonth() + 1), day = String(d.getDate());
+        return d.getFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (day.length < 2 ? "0" + day : day);
+      }
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        var p = String(dateStr).split("-");
+        if (p.length !== 3) return null;
+        var target = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        var now = new Date();
+        var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((target - today) / 86400000);
+      }
+      /* ---- merge (pure; also exercised by the local mock test) ---- */
+      // MERGE-BEGIN
+      function mergeBucket(local, remote) {
+        var out = {}, changed = false, conflict = false;
+        var keys = {};
+        Object.keys(local || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(remote || {}).forEach(function (k) { keys[k] = 1; });
+        Object.keys(keys).forEach(function (k) {
+          var l = (local || {})[k], r = (remote || {})[k];
+          if (!r) { out[k] = l; return; }
+          if (!l) { out[k] = r; changed = true; return; }
+          var lt = l.updatedAt || 0, rt = r.updatedAt || 0;
+          if (rt > lt) {
+            if (JSON.stringify(l) !== JSON.stringify(r)) conflict = true;
+            out[k] = r; changed = true;
+          } else {
+            out[k] = l;
+          }
+        });
+        return { bucket: out, changed: changed, conflict: conflict };
+      }
+      function mergeShared(local, remote) {
+        var out = { version: 1 }, changed = false, conflict = false;
+        ["plan", "checks", "manual", "fridge", "logs"].forEach(function (name) {
+          var m = mergeBucket((local || {})[name], (remote || {})[name]);
+          out[name] = m.bucket;
+          if (m.changed) changed = true;
+          if (m.conflict) conflict = true;
+        });
+        return { state: out, changed: changed, conflict: conflict };
+      }
+      // MERGE-END
+
+      var shared = lsGet(SHARED_KEY, null);
+      if (!shared || typeof shared !== "object" || !shared.plan) {
+        /* first run on this phone: seed from legacy local plan/checks with
+           updatedAt=1 so a partner's real edits always win over the seed */
+        shared = emptyShared();
+        DAYS.forEach(function (_, di) {
+          var ids = weekplan[di] || weekplan[String(di)] || [];
+          if (ids.length) shared.plan[String(di)] = { ids: ids.slice(), updatedAt: 1 };
+        });
+        Object.keys(checks).forEach(function (k) {
+          if (k.indexOf("ing::") === 0 && checks[k]) {
+            shared.checks[k.slice(5)] = { on: true, updatedAt: 1 };
+          }
+        });
+        lsSet(SHARED_KEY, shared);
+      }
+      ["plan", "checks", "manual", "fridge", "logs"].forEach(function (n) {
+        if (!shared[n] || typeof shared[n] !== "object") shared[n] = {};
+      });
+      function saveShared() { lsSet(SHARED_KEY, shared); }
+      function applySharedToLegacy() {
+        weekplan = {};
+        Object.keys(shared.plan).forEach(function (d) {
+          var p = shared.plan[d];
+          if (p && !p.deleted && Array.isArray(p.ids)) weekplan[d] = p.ids.slice();
+        });
+        checks = {};
+        Object.keys(shared.checks).forEach(function (name) {
+          if (shared.checks[name] && shared.checks[name].on) checks["ing::" + name] = true;
+        });
+        savePlan(); saveChecks();
+      }
+      applySharedToLegacy();
+
+      /* local mutation helpers: stamp, persist, schedule push */
+      function touchPlan(day) {
+        var ids = weekplan[day] || weekplan[String(day)] || [];
+        shared.plan[String(day)] = { ids: ids.slice(), updatedAt: Date.now() };
+        saveShared(); scheduleSharedPush();
+      }
+      function touchCheck(name, on) {
+        shared.checks[name] = { on: !!on, updatedAt: Date.now() };
+        saveShared(); scheduleSharedPush();
+      }
+      function putItem(bucket, item) {
+        item.updatedAt = Date.now();
+        shared[bucket][item.id] = item;
+        saveShared(); scheduleSharedPush();
+      }
+      function tombstone(bucket, id) {
+        var old = shared[bucket][id] || { id: id };
+        var t = JSON.parse(JSON.stringify(old));
+        t.deleted = true; t.updatedAt = Date.now();
+        delete t.photoData;
+        shared[bucket][id] = t;
+        saveShared(); scheduleSharedPush();
+      }
+      function liveItems(bucket) {
+        return Object.keys(shared[bucket])
+          .map(function (k) { return shared[bucket][k]; })
+          .filter(function (it) { return it && !it.deleted; });
+      }
+      function cookLogsFor(recipeId) {
+        return liveItems("logs")
+          .filter(function (l) { return l.recipeId === recipeId; })
+          .sort(function (a, b) {
+            if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+            return (b.updatedAt || 0) - (a.updatedAt || 0);
+          });
+      }
+      function fridgeNames() {
+        var set = {};
+        liveItems("fridge").forEach(function (it) { if (!it.done) set[it.name] = 1; });
+        return set;
+      }
+
+      /* ================= private-repo sync ================= */
+      var sharedSync = { status: "unconfigured", msg: "", etag: null, sha: null, busy: false, timer: null, poll: null };
+      function sharedToken() { return (lsGetRaw("caipu_shared_token") || "").trim(); }
+      function sharedRepo() {
+        return (lsGetRaw("caipu_shared_repo") || "manling-wang/recipes-shared-private").trim();
+      }
+      function syncPillHTML() {
+        var map = {
+          unconfigured: "两人同步：未配置",
+          syncing: "两人同步：同步中…",
+          ok: "两人同步：已同步",
+          merged: "两人同步：冲突已合并",
+          error: "两人同步：出错"
+        };
+        var cls = sharedSync.status === "ok" || sharedSync.status === "merged" ? " ok" : "";
+        return '<span class="sync-pill' + cls + '" id="shared-sync-pill">' +
+          esc(map[sharedSync.status] || map.unconfigured) + "</span>";
+      }
+      function setSharedStatus(status, msg) {
+        sharedSync.status = status;
+        if (msg !== undefined) sharedSync.msg = msg;
+        var pill = document.getElementById("shared-sync-pill");
+        if (pill) pill.outerHTML = syncPillHTML();
+        var el = document.getElementById("shared-sync-msg");
+        if (el) el.textContent = sharedSync.msg || "";
+      }
+      function sharedApi(path, method, body, extraHeaders) {
+        var headers = {
+          "Authorization": "Bearer " + sharedToken(),
+          "Accept": "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+        if (extraHeaders) Object.keys(extraHeaders).forEach(function (k) { headers[k] = extraHeaders[k]; });
+        var opts = { method: method, headers: headers };
+        if (body) { headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+        var url = "https://api.github.com/repos/" + sharedRepo() + "/contents/" + path +
+          (method === "GET" ? "?ref=main" : "");
+        return fetch(url, opts);
+      }
+      function b64DecodeUnicode(b64) {
+        var bin = atob(String(b64 || "").replace(/\s/g, ""));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+      function stateForUpload() {
+        var copy = JSON.parse(JSON.stringify(shared));
+        Object.keys(copy.logs).forEach(function (id) { delete copy.logs[id].photoData; });
+        return copy;
+      }
+      function uploadPendingPhotos() {
+        var jobs = liveItems("logs").filter(function (l) {
+          return l.photoData && l.photoPath && !l.photoUploaded;
+        }).map(function (l) {
+          var content = String(l.photoData).split(",")[1] || "";
+          return sharedApi(l.photoPath, "GET").then(function (g) {
+            return g.ok ? g.json() : null;
+          }).catch(function () { return null; }).then(function (meta) {
+            var body = { message: "下厨照片 " + l.id, content: content, branch: "main" };
+            if (meta && meta.sha) body.sha = meta.sha;
+            return sharedApi(l.photoPath, "PUT", body);
+          }).then(function (p) {
+            if (!p.ok) throw new Error("照片上传失败（HTTP " + p.status + "）");
+            if (shared.logs[l.id]) shared.logs[l.id].photoUploaded = true;
+          });
+        });
+        return Promise.all(jobs).then(function () { if (jobs.length) saveShared(); });
+      }
+      function pushSharedState() {
+        return uploadPendingPhotos().then(function () {
+          var body = {
+            message: "同步共享状态",
+            content: b64EncodeUnicode(JSON.stringify(stateForUpload(), null, 2)),
+            branch: "main"
+          };
+          if (sharedSync.sha) body.sha = sharedSync.sha;
+          return sharedApi("state.json", "PUT", body);
+        }).then(function (res) {
+          if (res.status === 409 || res.status === 422) {
+            /* someone else pushed first: refetch, merge, retry once */
+            sharedSync.etag = null;
+            return pullShared(true).then(function () { return pushSharedStateOnce(); });
+          }
+          if (!res.ok) throw new Error("state.json 写入失败（HTTP " + res.status + "）");
+          return res.json().then(function (j) {
+            if (j && j.content) sharedSync.sha = j.content.sha;
+          });
+        });
+      }
+      function pushSharedStateOnce() {
+        var body = {
+          message: "同步共享状态",
+          content: b64EncodeUnicode(JSON.stringify(stateForUpload(), null, 2)),
+          branch: "main"
+        };
+        if (sharedSync.sha) body.sha = sharedSync.sha;
+        return sharedApi("state.json", "PUT", body).then(function (res) {
+          if (!res.ok) throw new Error("state.json 写入失败（HTTP " + res.status + "），稍后会自动重试");
+          return res.json().then(function (j) {
+            if (j && j.content) sharedSync.sha = j.content.sha;
+          });
+        });
+      }
+      function pullShared(force) {
+        if (!sharedToken()) { setSharedStatus("unconfigured", "还没填私有仓 token，数据只存在这台手机。"); return Promise.resolve(false); }
+        var headers = {};
+        if (sharedSync.etag && !force) headers["If-None-Match"] = sharedSync.etag;
+        return sharedApi("state.json", "GET", null, headers).then(function (res) {
+          if (res.status === 304) return false;
+          if (res.status === 404) { sharedSync.sha = null; return "missing"; }
+          if (res.status === 401) throw new Error("私有仓 token 不对或已过期，重新生成一个粘贴进来。");
+          if (res.status === 403) throw new Error("token 没有私有仓的读写权限（需要 Contents Read and write），或仓库名不对。");
+          if (!res.ok) throw new Error("读取 state.json 失败（HTTP " + res.status + "）");
+          sharedSync.etag = res.headers.get("ETag");
+          return res.json().then(function (meta) {
+            sharedSync.sha = meta.sha;
+            var remote = JSON.parse(b64DecodeUnicode(meta.content));
+            var m = mergeShared(shared, remote);
+            var localAhead = JSON.stringify(stateForUpload()) !== JSON.stringify(remote);
+            if (m.changed) {
+              /* keep local photo data that the remote copy does not carry */
+              Object.keys(shared.logs).forEach(function (id) {
+                if (shared.logs[id].photoData && m.state.logs[id] && !m.state.logs[id].deleted) {
+                  m.state.logs[id].photoData = shared.logs[id].photoData;
+                  m.state.logs[id].photoUploaded = shared.logs[id].photoUploaded;
+                }
+              });
+              shared = m.state;
+              saveShared(); applySharedToLegacy();
+              setSharedStatus(m.conflict ? "merged" : "ok",
+                m.conflict ? "两边都改过，已按每项最后修改时间合并。" : "已同步 " + new Date().toLocaleTimeString("zh-CN"));
+              refreshAfterRemoteChange();
+            }
+            return localAhead && JSON.stringify(stateForUpload()) !== JSON.stringify(remote) ? "ahead" : false;
+          });
+        });
+      }
+      function refreshAfterRemoteChange() {
+        if (state.tab === "settings") return; /* don't wipe token inputs mid-paste */
+        if (["list", "detail"].indexOf(state.view) >= 0) render();
+      }
+      function syncSharedNow() {
+        if (!sharedToken()) { setSharedStatus("unconfigured", "还没填私有仓 token，数据只存在这台手机。"); return Promise.resolve(); }
+        if (sharedSync.busy) return Promise.resolve();
+        sharedSync.busy = true;
+        setSharedStatus("syncing", "正在和私有仓同步…");
+        return pullShared(false).then(function (r) {
+          if (r === "missing" || r === "ahead") return pushSharedState();
+        }).then(function () {
+          if (sharedSync.status === "syncing") {
+            setSharedStatus("ok", "已同步 " + new Date().toLocaleTimeString("zh-CN"));
+          }
+        }).catch(function (err) {
+          var msg = err && err.message ? err.message : "连不上 GitHub，检查网络后会自动重试。";
+          if (msg === "Failed to fetch") msg = "连不上 GitHub，检查网络后会自动重试。";
+          setSharedStatus("error", msg);
+        }).then(function () { sharedSync.busy = false; });
+      }
+      function scheduleSharedPush() {
+        if (!sharedToken()) { setSharedStatus("unconfigured"); return; }
+        if (sharedSync.timer) clearTimeout(sharedSync.timer);
+        sharedSync.timer = setTimeout(function () {
+          sharedSync.busy = true;
+          setSharedStatus("syncing", "正在把改动同步到私有仓…");
+          pushSharedState().then(function () {
+            setSharedStatus("ok", "已同步 " + new Date().toLocaleTimeString("zh-CN"));
+          }).catch(function (err) {
+            setSharedStatus("error", (err && err.message) || "同步失败，稍后会自动重试。");
+          }).then(function () { sharedSync.busy = false; });
+        }, 800);
+      }
+      function startSharedSync() {
+        if (!sharedToken()) { setSharedStatus("unconfigured"); return; }
+        syncSharedNow();
+        if (sharedSync.poll) clearInterval(sharedSync.poll);
+        sharedSync.poll = setInterval(function () {
+          if (document.visibilityState === "visible") syncSharedNow();
+        }, 4000);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && sharedToken()) syncSharedNow();
+      });
+      window.addEventListener("focus", function () {
+        if (sharedToken()) syncSharedNow();
+      });
+      /* photos stored in the private repo, fetched as blobs on demand */
+      var photoBlobCache = {};
+      function bindPhotoImgs() {
+        app.querySelectorAll("img[data-photo-path]").forEach(function (img) {
+          var path = img.getAttribute("data-photo-path");
+          if (photoBlobCache[path]) { img.src = photoBlobCache[path]; return; }
+          if (!sharedToken()) return;
+          sharedApi(path, "GET", null, { "Accept": "application/vnd.github.raw+json" })
+            .then(function (res) { if (!res.ok) throw new Error("photo " + res.status); return res.blob(); })
+            .then(function (blob) {
+              var url = URL.createObjectURL(blob);
+              photoBlobCache[path] = url;
+              img.src = url;
+            }).catch(function () { /* placeholder stays */ });
+        });
+      }
+
+      /* ================= cook log (Nombook-style timeline) ================= */
+      function starsHTML(n) {
+        var out = "";
+        for (var i = 1; i <= 5; i++) out += i <= n ? "★" : '<span class="off">★</span>';
+        return '<span class="stars" aria-label="' + n + ' 星">' + out + "</span>";
+      }
+      function cookLogSectionHTML(r) {
+        var logs = cookLogsFor(r.id);
+        var html = '<section class="block"><div class="log-head"><h3 class="font-dish">下厨记录</h3>' +
+          '<button type="button" class="btn-accent" id="btn-log-add">＋ 记一次</button></div>';
+        html += '<p class="log-sub">' + (logs.length
+          ? "做过 " + logs.length + " 次 · 上次 " + esc(logs[0].date)
+          : "每做一次记一笔：哪天做的、打几颗星、成品怎么样") + "</p>";
+        if (logs.length) {
+          html += '<div class="log-list">';
+          logs.forEach(function (l) {
+            html += '<div class="log-item">';
+            if (l.photoData) html += '<img class="log-photo" src="' + esc(l.photoData) + '" alt="成品照片" />';
+            else if (l.photoPath) html += '<img class="log-photo" data-photo-path="' + esc(l.photoPath) + '" alt="成品照片" />';
+            html += '<div class="log-body"><div class="log-meta"><span class="log-date">' + esc(l.date) + "</span>" +
+              starsHTML(l.stars || 0) + "</div>" +
+              (l.note ? '<p class="log-note">' + esc(l.note) + "</p>" : "") +
+              '<div class="log-ops"><button type="button" data-log-edit="' + esc(l.id) + '">编辑</button>' +
+              '<button type="button" data-log-del="' + esc(l.id) + '">删除</button></div>' +
+              "</div></div>";
+          });
+          html += "</div>";
+        }
+        return html + "</section>";
+      }
+      function bindCookLog(r) {
+        var add = document.getElementById("btn-log-add");
+        if (add) add.addEventListener("click", function () {
+          logEditState = { id: null, recipeId: r.id, date: todayStr(0), stars: 5, note: "", photoData: null, photoPath: null, error: "" };
+          go("logedit");
+        });
+        app.querySelectorAll("[data-log-edit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var l = shared.logs[b.getAttribute("data-log-edit")];
+            if (!l) return;
+            logEditState = JSON.parse(JSON.stringify(l));
+            logEditState.error = "";
+            go("logedit");
+          });
+        });
+        app.querySelectorAll("[data-log-del]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (!window.confirm("删掉这条下厨记录？")) return;
+            tombstone("logs", b.getAttribute("data-log-del"));
+            toast("已删除");
+            render();
+          });
+        });
+        bindPhotoImgs();
+      }
+      var logEditState = null;
+      function compressImageFile(file, maxSide, quality, cb) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            var cv = document.createElement("canvas");
+            cv.width = Math.max(1, Math.round(img.width * scale));
+            cv.height = Math.max(1, Math.round(img.height * scale));
+            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+            try { cb(cv.toDataURL("image/jpeg", quality)); }
+            catch (e) { cb(null); }
+          };
+          img.onerror = function () { cb(null); };
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = function () { cb(null); };
+        reader.readAsDataURL(file);
+      }
+      function renderLogEdit() {
+        var f = logEditState;
+        if (!f) { go("list"); return; }
+        var r = recipeById(f.recipeId);
+        var html = '<div class="row-between"><h2 class="page-title font-dish">' +
+          (f.id ? "编辑下厨记录" : "记一次") + (r ? " · " + esc(r.name) : "") + "</h2></div>";
+        html += '<label class="f-label" for="log-date">哪天做的</label>' +
+          '<input class="f-input" id="log-date" type="date" value="' + esc(f.date) + '" />';
+        html += '<span class="f-label">打几颗星</span><div class="star-pick" role="radiogroup" aria-label="星级评分">';
+        for (var i = 1; i <= 5; i++) {
+          html += '<button type="button" role="radio" aria-checked="' + (f.stars === i) + '" aria-label="' + i + ' 星" class="' +
+            (i <= f.stars ? "on" : "") + '" data-star="' + i + '">★</button>';
+        }
+        html += "</div>";
+        html += '<label class="f-label" for="log-note">心得</label>' +
+          '<textarea class="f-area" id="log-note" rows="4" placeholder="比如：这次糖少放了一半，刚好；下次火再小一点">' + esc(f.note || "") + "</textarea>";
+        html += '<span class="f-label">成品照片</span><div class="pickrow">' +
+          '<label class="pick big" for="log-photo" style="cursor:pointer">拍照 / 从相册选</label>' +
+          '<input type="file" id="log-photo" accept="image/*" style="display:none" /></div>';
+        if (f.photoData) html += '<img class="f-cover-preview" src="' + esc(f.photoData) + '" alt="成品照片预览" />';
+        else if (f.photoPath) html += '<img class="f-cover-preview" data-photo-path="' + esc(f.photoPath) + '" alt="成品照片预览" />';
+        if (f.error) html += '<p class="f-error">' + esc(f.error) + "</p>";
+        html += '<div class="f-actions"><button type="button" class="btn-ghost" id="log-cancel">取消</button>' +
+          '<button type="button" class="btn-accent" id="log-save">保存记录</button></div>' +
+          '<p class="sync-note">照片会压缩后存进私有仓，Ryan 那边也能看到；没配同步时先存在这台手机。</p>';
+        app.innerHTML = html;
+        bindPhotoImgs();
+        function grab() {
+          f.date = document.getElementById("log-date").value || todayStr(0);
+          f.note = document.getElementById("log-note").value;
+        }
+        app.querySelectorAll("[data-star]").forEach(function (b) {
+          b.addEventListener("click", function () { grab(); f.stars = Number(b.getAttribute("data-star")); renderLogEdit(); });
+        });
+        document.getElementById("log-photo").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          grab();
+          compressImageFile(file, 1000, 0.8, function (data) {
+            if (data) { f.photoData = data; f.photoUploaded = false; }
+            else f.error = "这张照片读不出来，换一张试试";
+            renderLogEdit();
+          });
+        });
+        document.getElementById("log-cancel").addEventListener("click", function () {
+          state.detailId = f.recipeId; logEditState = null; go("detail");
+        });
+        document.getElementById("log-save").addEventListener("click", function () {
+          grab();
+          var item = {
+            id: f.id || uid("log-"),
+            recipeId: f.recipeId,
+            date: f.date,
+            stars: f.stars,
+            note: String(f.note || "").trim(),
+            photoData: f.photoData || null,
+            photoPath: f.photoPath || null,
+            photoUploaded: !!f.photoUploaded
+          };
+          if (item.photoData && !item.photoPath) item.photoPath = "photos/" + item.id + ".jpg";
+          putItem("logs", item);
+          logEditState = null;
+          state.detailId = item.recipeId;
+          toast("记好了");
+          go("detail");
+        });
+      }
+
+      /* ================= fridge (Nom First-style) ================= */
+      function daysBadgeHTML(it) {
+        var d = daysUntil(it.expiry);
+        if (d === null) return "";
+        var label = d < 0 ? "已过期" + (-d) + "天" : d === 0 ? "今天到期" : "剩" + d + "天";
+        var cls = d < 0 ? " over" : d <= 3 ? " soon" : "";
+        return '<span class="days-badge' + cls + '">' + label + "</span>";
+      }
+      function fridgeItemHTML(it) {
+        var meta = [];
+        if (it.qty) meta.push(esc(it.qty) + esc(it.unit || ""));
+        if (it.bought) meta.push("购入 " + esc(it.bought));
+        if (it.expiry) meta.push("过期 " + esc(it.expiry));
+        return '<div class="fridge-item">' + daysBadgeHTML(it) +
+          '<p class="fname">' + esc(it.name) + "</p>" +
+          (meta.length ? '<p class="fmeta">' + meta.join(" · ") + "</p>" : "") +
+          '<div class="fridge-ops">' +
+          '<button type="button" class="primary" data-fridge-done="' + esc(it.id) + '">吃完了</button>' +
+          '<button type="button" data-fridge-trash="' + esc(it.id) + '">扔掉</button>' +
+          '<button type="button" data-fridge-edit="' + esc(it.id) + '">编辑</button>' +
+          "</div></div>";
+      }
+      function renderFridge() {
+        var items = liveItems("fridge").filter(function (it) { return !it.done; });
+        var html = '<div class="row-between"><h2 class="page-title font-dish">冰箱</h2>' + syncPillHTML() + "</div>";
+        html += '<div class="fridge-actions">' +
+          '<button type="button" class="btn-accent" id="btn-fridge-scan">拍照识别入库</button>' +
+          '<button type="button" class="btn-ghost" id="btn-fridge-add">＋ 手动加</button></div>';
+        var eatFirst = items.filter(function (it) {
+          var d = daysUntil(it.expiry);
+          return d !== null && d <= 3;
+        }).sort(function (a, b) { return daysUntil(a.expiry) - daysUntil(b.expiry); });
+        if (eatFirst.length) {
+          html += '<section class="eat-first"><h3 class="font-dish">先吃这些</h3>' +
+            '<p class="hint">今天 / 1 天 / 3 天内到期的排在最前面</p>' +
+            '<div class="fridge-grid">' + eatFirst.map(fridgeItemHTML).join("") + "</div></section>";
+        }
+        if (!items.length) {
+          html += '<p class="empty">冰箱还是空的<br/>拍一张小票或台面上的食材，识别后勾选确认就能入库；<br/>也可以手动加。</p>';
+        } else {
+          LOCATIONS.forEach(function (loc) {
+            var inLoc = items.filter(function (it) { return (it.location || "冷藏") === loc; })
+              .sort(function (a, b) {
+                var da = daysUntil(a.expiry), db = daysUntil(b.expiry);
+                if (da === null) return 1;
+                if (db === null) return -1;
+                return da - db;
+              });
+            if (!inLoc.length) return;
+            html += '<section class="g-group"><h3>' + esc(loc) + '<span class="cnt">' + inLoc.length + ' 样</span></h3>' +
+              '<div class="fridge-grid">' + inLoc.map(fridgeItemHTML).join("") + "</div></section>";
+          });
+        }
+        app.innerHTML = html;
+        document.getElementById("btn-fridge-add").addEventListener("click", function () {
+          fridgeEditState = { id: null, name: "", qty: "", unit: "", bought: todayStr(0), expiry: "", location: "冷藏", error: "" };
+          go("fridgeedit");
+        });
+        document.getElementById("btn-fridge-scan").addEventListener("click", function () { go("recognize"); });
+        app.querySelectorAll("[data-fridge-edit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var it = shared.fridge[b.getAttribute("data-fridge-edit")];
+            if (!it) return;
+            fridgeEditState = JSON.parse(JSON.stringify(it));
+            fridgeEditState.error = "";
+            go("fridgeedit");
+          });
+        });
+        [["data-fridge-done", "吃完了，已从冰箱移除"], ["data-fridge-trash", "已扔掉，从冰箱移除"]].forEach(function (pair) {
+          app.querySelectorAll("[" + pair[0] + "]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var it = shared.fridge[b.getAttribute(pair[0])];
+              if (!it) return;
+              var copy = JSON.parse(JSON.stringify(it));
+              copy.done = true;
+              putItem("fridge", copy);
+              toast(pair[1]);
+              render();
+            });
+          });
+        });
+      }
+      var fridgeEditState = null;
+      function locationOptions(sel) {
+        return LOCATIONS.map(function (l) {
+          return '<option value="' + esc(l) + '"' + (l === sel ? " selected" : "") + ">" + esc(l) + "</option>";
+        }).join("");
+      }
+      function renderFridgeEdit() {
+        var f = fridgeEditState;
+        if (!f) { state.tab = "fridge"; go("list"); return; }
+        var html = '<div class="row-between"><h2 class="page-title font-dish">' +
+          (f.id ? "编辑食材" : "手动加入冰箱") + "</h2></div>";
+        html += '<label class="f-label" for="fr-name">食材名</label>' +
+          '<input class="f-input" id="fr-name" list="master-names" placeholder="比如：白萝卜" value="' + esc(f.name || "") + '" />' +
+          '<datalist id="master-names">' + DATA.ingredients.map(function (e) {
+            return '<option value="' + esc(e.name) + '"></option>';
+          }).join("") + "</datalist>";
+        html += '<div class="form-grid"><div><label class="f-label" for="fr-qty">数量</label>' +
+          '<input class="f-input" id="fr-qty" inputmode="decimal" placeholder="1" value="' + esc(f.qty || "") + '" /></div>' +
+          '<div><label class="f-label" for="fr-unit">单位</label>' +
+          '<input class="f-input" id="fr-unit" placeholder="个 / 盒 / g" value="' + esc(f.unit || "") + '" /></div></div>';
+        html += '<div class="form-grid"><div><label class="f-label" for="fr-bought">购入日</label>' +
+          '<input class="f-input" id="fr-bought" type="date" value="' + esc(f.bought || "") + '" /></div>' +
+          '<div><label class="f-label" for="fr-expiry">过期日</label>' +
+          '<input class="f-input" id="fr-expiry" type="date" value="' + esc(f.expiry || "") + '" /></div></div>';
+        html += '<label class="f-label" for="fr-location">放在哪</label>' +
+          '<select class="f-input" id="fr-location">' + locationOptions(f.location || "冷藏") + "</select>";
+        if (f.error) html += '<p class="f-error">' + esc(f.error) + "</p>";
+        html += '<div class="f-actions"><button type="button" class="btn-ghost" id="fr-cancel">取消</button>' +
+          '<button type="button" class="btn-accent" id="fr-save">存进冰箱</button></div>';
+        if (f.id) html += '<div class="btn-row"><button type="button" class="btn-ghost" id="fr-delete">删除这一项</button></div>';
+        app.innerHTML = html;
+        document.getElementById("fr-cancel").addEventListener("click", function () {
+          fridgeEditState = null; state.tab = "fridge"; go("list");
+        });
+        var del = document.getElementById("fr-delete");
+        if (del) del.addEventListener("click", function () {
+          if (!window.confirm("删掉这一项？")) return;
+          tombstone("fridge", f.id);
+          fridgeEditState = null; state.tab = "fridge"; toast("已删除"); go("list");
+        });
+        document.getElementById("fr-save").addEventListener("click", function () {
+          var name = document.getElementById("fr-name").value.trim();
+          if (!name) { f.error = "先写食材名"; renderFridgeEdit(); return; }
+          putItem("fridge", {
+            id: f.id || uid("fr-"),
+            name: name,
+            qty: document.getElementById("fr-qty").value.trim(),
+            unit: document.getElementById("fr-unit").value.trim(),
+            bought: document.getElementById("fr-bought").value || todayStr(0),
+            expiry: document.getElementById("fr-expiry").value || "",
+            location: document.getElementById("fr-location").value,
+            done: false
+          });
+          fridgeEditState = null; state.tab = "fridge"; toast("已存进冰箱"); go("list");
+        });
+      }
+
+      /* ================= photo recognition -> fridge ================= */
+      var recognizeState = null;
+      function geminiKey() { return (lsGetRaw("caipu_gemini_key") || "").trim(); }
+      function renderRecognize() {
+        if (!recognizeState) recognizeState = { items: null, busy: false, error: "", preview: null };
+        var s = recognizeState;
+        var html = '<div class="row-between"><h2 class="page-title font-dish">拍照识别入库</h2>' +
+          '<button type="button" class="btn-ghost" id="rec-back">返回冰箱</button></div>';
+        html += '<p class="sync-note">拍购物小票，或把买回来的食材摊在台面上拍一张。识别结果会先列出来给你勾选确认，确认了才进冰箱，不会直接入库。</p>';
+        if (!geminiKey()) {
+          html += '<section class="settings-block"><h3 class="font-dish">先填 Gemini key</h3>' +
+            '<p class="sync-note">识别用 Google Gemini，key 只存在这台手机。获取：aistudio.google.com → Get API key，复制后粘到设置页的「Gemini key」，或直接粘在这里。</p>' +
+            '<label class="f-label" for="rec-key">Gemini key</label>' +
+            '<input class="f-input" id="rec-key" type="password" autocomplete="off" autocapitalize="off" placeholder="粘贴 Gemini API key" />' +
+            '<div class="btn-row"><button type="button" class="btn-accent" id="rec-key-save">保存 key</button>' +
+            '<button type="button" class="btn-ghost" id="rec-manual">先手动入库</button></div></section>';
+        } else {
+          html += '<div class="pickrow" style="margin-top:16px">' +
+            '<label class="pick big" for="rec-photo" style="cursor:pointer">拍照 / 从相册选</label>' +
+            '<input type="file" id="rec-photo" accept="image/*" style="display:none" /></div>';
+          if (s.preview) html += '<img class="f-cover-preview" src="' + esc(s.preview) + '" alt="待识别照片" />';
+          if (s.busy) html += '<p class="sync-status">正在识别，稍等几秒…</p>';
+        }
+        if (s.error) html += '<p class="f-error">' + esc(s.error) + "</p>";
+        if (s.items && s.items.length) {
+          html += '<section class="block"><h3 class="font-dish">识别结果，确认后入库</h3>' +
+            '<p class="log-sub">勾选要入库的，名字、数量、过期日、分区都能改。</p>';
+          s.items.forEach(function (it, i) {
+            html += '<div class="rec-row"><div class="rec-top">' +
+              '<input type="checkbox" data-rec-check="' + i + '"' + (it.checked ? " checked" : "") + ' aria-label="入库" />' +
+              '<input class="f-input" data-rec-name="' + i + '" value="' + esc(it.name) + '" aria-label="食材名" /></div>' +
+              '<div class="rec-grid">' +
+              '<label>数量<input class="f-input" data-rec-qty="' + i + '" value="' + esc(it.qty || "") + '" /></label>' +
+              '<label>单位<input class="f-input" data-rec-unit="' + i + '" value="' + esc(it.unit || "") + '" /></label>' +
+              '<label>过期日<input class="f-input" type="date" data-rec-expiry="' + i + '" value="' + esc(it.expiry || "") + '" /></label>' +
+              '<label>分区<select class="f-input" data-rec-location="' + i + '">' + locationOptions(it.location || "冷藏") + "</select></label>" +
+              "</div></div>";
+          });
+          html += '<div class="f-actions"><button type="button" class="btn-ghost" id="rec-cancel">取消</button>' +
+            '<button type="button" class="btn-accent" id="rec-confirm">确认入库</button></div></section>';
+        } else if (s.items && !s.items.length && !s.busy) {
+          html += '<p class="empty">没识别出食材，换个角度拍清楚一点，或手动入库。</p>';
+        }
+        app.innerHTML = html;
+        document.getElementById("rec-back").addEventListener("click", function () {
+          recognizeState = null; state.tab = "fridge"; go("list");
+        });
+        var keySave = document.getElementById("rec-key-save");
+        if (keySave) keySave.addEventListener("click", function () {
+          var v = document.getElementById("rec-key").value.trim();
+          if (!v) { s.error = "先粘贴 key"; renderRecognize(); return; }
+          lsSetRaw("caipu_gemini_key", v);
+          s.error = ""; toast("key 已存到这台手机"); renderRecognize();
+        });
+        var manual = document.getElementById("rec-manual");
+        if (manual) manual.addEventListener("click", function () {
+          recognizeState = null;
+          fridgeEditState = { id: null, name: "", qty: "", unit: "", bought: todayStr(0), expiry: "", location: "冷藏", error: "" };
+          go("fridgeedit");
+        });
+        var photo = document.getElementById("rec-photo");
+        if (photo) photo.addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, 1280, 0.82, function (data) {
+            if (!data) { s.error = "这张照片读不出来，换一张试试"; renderRecognize(); return; }
+            s.preview = data; s.error = ""; s.items = null; s.busy = true;
+            renderRecognize();
+            recognizeWithGemini(data).then(function (items) {
+              s.busy = false; s.items = items;
+              renderRecognize();
+            }).catch(function (err) {
+              s.busy = false;
+              s.error = (err && err.message) || "识别失败，检查网络和 key 后再试，或手动入库。";
+              renderRecognize();
+            });
+          });
+        });
+        var confirmBtn = document.getElementById("rec-confirm");
+        if (confirmBtn) confirmBtn.addEventListener("click", function () {
+          var added = 0;
+          s.items.forEach(function (it, i) {
+            var box = app.querySelector('[data-rec-check="' + i + '"]');
+            if (!box || !box.checked) return;
+            var name = app.querySelector('[data-rec-name="' + i + '"]').value.trim();
+            if (!name) return;
+            putItem("fridge", {
+              id: uid("fr-"),
+              name: name,
+              qty: app.querySelector('[data-rec-qty="' + i + '"]').value.trim(),
+              unit: app.querySelector('[data-rec-unit="' + i + '"]').value.trim(),
+              bought: todayStr(0),
+              expiry: app.querySelector('[data-rec-expiry="' + i + '"]').value || "",
+              location: app.querySelector('[data-rec-location="' + i + '"]').value,
+              done: false
+            });
+            added++;
+          });
+          recognizeState = null;
+          state.tab = "fridge";
+          toast(added ? "已入库 " + added + " 样" : "没有勾选要入库的");
+          go("list");
+        });
+        var cancelBtn = document.getElementById("rec-cancel");
+        if (cancelBtn) cancelBtn.addEventListener("click", function () {
+          recognizeState = null; state.tab = "fridge"; go("list");
+        });
+      }
+      function recognizeWithGemini(dataUrl) {
+        var master = DATA.ingredients.map(function (e) { return e.name; }).join("、");
+        var prompt = "你是冰箱食材识别助手。照片可能是购物小票，也可能是摊在台面上的食材。" +
+          "请识别其中的食材，输出 JSON 数组，不要任何其他文字。每项字段：" +
+          "name（食材名）、qty（数量，字符串，没有就空字符串）、unit（单位，没有就空字符串）、" +
+          "expiry（过期日期 YYYY-MM-DD，看不到就空字符串，不要猜）、" +
+          "location（冷藏/冷冻/常温，按常识判断）。" +
+          "命名规则：尽量匹配这个食材总表里的名字：" + master + "。" +
+          "糖类（白糖、砂糖、冰糖等）统一叫「糖」；只用「鸡精」，不要写鸡汁。" +
+          "小票上的非食材（袋子、税费、折扣）不要输出。识别不确定的不要编造。";
+        var body = {
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: "image/jpeg", data: String(dataUrl).split(",")[1] || "" } }
+            ]
+          }],
+          generationConfig: { response_mime_type: "application/json", temperature: 0 }
+        };
+        return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey() },
+          body: JSON.stringify(body)
+        }).then(function (res) {
+          if (res.status === 400 || res.status === 403) throw new Error("Gemini key 不对或没开通，检查 key 后再试，或手动入库。");
+          if (!res.ok) throw new Error("识别服务出错（HTTP " + res.status + "），稍后再试或手动入库。");
+          return res.json();
+        }).then(function (j) {
+          var text = "";
+          try { text = j.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join(""); }
+          catch (e) { text = ""; }
+          text = text.replace(/```json|```/g, "").trim();
+          var arr;
+          try { arr = JSON.parse(text); } catch (e) { arr = null; }
+          if (!Array.isArray(arr)) {
+            if (arr && Array.isArray(arr.items)) arr = arr.items;
+            else throw new Error("识别结果读不懂，换张照片再试，或手动入库。");
+          }
+          return arr.filter(function (it) { return it && it.name; }).map(function (it) {
+            return {
+              name: String(it.name).trim(),
+              qty: it.qty == null ? "" : String(it.qty),
+              unit: it.unit == null ? "" : String(it.unit),
+              expiry: /^\d{4}-\d{2}-\d{2}$/.test(it.expiry || "") ? it.expiry : "",
+              location: LOCATIONS.indexOf(it.location) >= 0 ? it.location : "冷藏",
+              checked: true
+            };
+          });
+        });
+      }
+
+      /* ================= manual grocery items ================= */
+      function manualSectionHTML() {
+        var items = liveItems("manual").sort(function (a, b) { return (a.updatedAt || 0) - (b.updatedAt || 0); });
+        var have = fridgeNames();
+        var html = '<section class="g-group"><h3>手动加的<span class="cnt">' + items.length + ' 样</span></h3>';
+        html += '<div class="manual-add"><input class="f-input" id="manual-name" placeholder="比如：白萝卜、姜蓉" aria-label="手动加一项" />' +
+          '<button type="button" class="btn-accent" id="manual-add-btn">加上</button></div>';
+        if (items.length) {
+          html += '<ul class="g-list" style="margin-top:12px">';
+          items.forEach(function (it) {
+            html += '<li><div class="g-row" style="cursor:default">' +
+              '<input type="checkbox" data-manual-check="' + esc(it.id) + '"' + (it.on ? " checked" : "") + ' aria-label="买到了" />' +
+              '<span style="min-width:0;flex:1"><span class="gname' + (it.on ? " done" : "") + '">' + esc(it.name) + "</span>" +
+              (have[it.name] ? '<span class="have-badge">冰箱已有</span>' : "") + "</span>" +
+              '<button type="button" data-manual-del="' + esc(it.id) + '" aria-label="删除" style="color:var(--dim);font-size:18px;padding:4px 8px">×</button>' +
+              "</div></li>";
+          });
+          html += "</ul>";
+        }
+        return html + "</section>";
+      }
+      function bindManualSection() {
+        var btn = document.getElementById("manual-add-btn");
+        if (!btn) return;
+        function add() {
+          var inp = document.getElementById("manual-name");
+          var name = inp.value.trim();
+          if (!name) return;
+          putItem("manual", { id: uid("man-"), name: name, on: false });
+          render();
+        }
+        btn.addEventListener("click", add);
+        document.getElementById("manual-name").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") add();
+        });
+        app.querySelectorAll("[data-manual-check]").forEach(function (box) {
+          box.addEventListener("change", function () {
+            var it = shared.manual[box.getAttribute("data-manual-check")];
+            if (!it) return;
+            var copy = JSON.parse(JSON.stringify(it));
+            copy.on = box.checked;
+            putItem("manual", copy);
+            render();
+          });
+        });
+        app.querySelectorAll("[data-manual-del]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            tombstone("manual", b.getAttribute("data-manual-del"));
+            render();
+          });
+        });
+      }
+
+      /* ================= settings ================= */
+      function renderSettings() {
+        var pendingCount = Object.keys(overrides).length;
+        var lastSyncTs = lsGetRaw("gh_last_sync");
+        var html = '<div class="row-between"><h2 class="page-title font-dish">设置</h2>' + syncPillHTML() + "</div>";
+
+        html += '<section class="settings-block"><h3 class="font-dish">两人同步（私有仓）</h3>' +
+          '<p class="sync-note">本周计划、清单打勾、手动加项、冰箱、下厨记录和照片存在私有仓里，你和 Ryan 两台手机实时同步。token 只存在各自手机上，不要发到聊天里。</p>' +
+          '<label class="f-label" for="shared-repo">私有仓（owner/repo）</label>' +
+          '<input class="f-input" id="shared-repo" autocapitalize="off" value="' + esc(sharedRepo()) + '" />' +
+          '<label class="f-label" for="shared-token">私有仓 token</label>' +
+          '<input class="f-input" id="shared-token" type="password" autocomplete="off" autocapitalize="off" placeholder="粘贴只授权私有仓的 fine-grained token" value="' + esc(sharedToken()) + '" />' +
+          '<p class="sync-note">生成：GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token，只选这个私有仓，Repository permissions 里 Contents 选 Read and write。两台手机粘同一个 token。</p>' +
+          '<div class="btn-row"><button type="button" class="btn-accent" id="shared-sync-now">立即同步</button></div>' +
+          '<p class="sync-status" id="shared-sync-msg" role="status">' + esc(sharedSync.msg || "") + "</p></section>";
+
+        html += '<section class="settings-block"><h3 class="font-dish">拍照识别（Gemini）</h3>' +
+          '<label class="f-label" for="gemini-key">Gemini key</label>' +
+          '<input class="f-input" id="gemini-key" type="password" autocomplete="off" autocapitalize="off" placeholder="粘贴 Gemini API key" value="' + esc(geminiKey()) + '" />' +
+          '<p class="sync-note">获取：aistudio.google.com → Get API key。key 只存在这台手机；识别时照片发给 Google，识别结果确认后才入库。</p></section>';
+
+        html += '<section class="settings-block"><h3 class="font-dish">菜谱同步（公开仓）</h3>' +
+          '<label class="f-label" for="gh-token">GitHub token（菜谱仓）</label>' +
+          '<input class="f-input" id="gh-token" type="password" autocomplete="off" autocapitalize="off" placeholder="粘贴 fine-grained token" value="' + esc(lsGetRaw("gh_token") || "") + '" />' +
+          '<p class="sync-note">只保存在这台手机上。生成方法：GitHub → Settings → Developer settings → Fine-grained tokens，只授权 manling-wang/recipes 这一个仓库、Contents 读写权限。</p>' +
+          '<button type="button" class="btn-accent sync-btn" id="btn-sync">同步菜谱到 GitHub</button>' +
+          '<p class="sync-status">' + (pendingCount ? "有 " + pendingCount + " 道菜的修改还没同步" : "本地修改都已同步") +
+          (customRecipes.length ? " · 自建菜谱 " + customRecipes.length + " 道会一起同步" : "") +
+          (lastSyncTs ? "<br/>上次同步：" + esc(new Date(Number(lastSyncTs)).toLocaleString("zh-CN")) : "") + "</p>" +
+          '<p class="sync-status" id="sync-msg" role="status">' + esc(syncMsg) + "</p></section>";
+
+        html += '<section class="settings-block"><h3 class="font-dish">备份</h3>' +
+          '<p class="sync-note">导出一份 JSON（含计划、打勾、手动加项、冰箱、下厨记录；照片只含路径不含原图），换手机或出问题时可导入合并。</p>' +
+          '<div class="btn-row"><button type="button" class="btn-ghost" id="btn-export">导出备份</button>' +
+          '<label class="btn-ghost" for="import-file" style="cursor:pointer;display:flex;align-items:center;justify-content:center">导入备份</label>' +
+          '<input type="file" id="import-file" accept="application/json,.json" style="display:none" /></div></section>';
+
+        app.innerHTML = html;
+        document.getElementById("shared-repo").addEventListener("change", function () {
+          lsSetRaw("caipu_shared_repo", this.value.trim() || "manling-wang/recipes-shared-private");
+          sharedSync.etag = null; sharedSync.sha = null;
+          toast("私有仓已保存");
+          startSharedSync();
+        });
+        document.getElementById("shared-token").addEventListener("change", function () {
+          lsSetRaw("caipu_shared_token", this.value.trim());
+          sharedSync.etag = null; sharedSync.sha = null;
+          toast(this.value.trim() ? "token 已存到这台手机，开始同步" : "token 已清除，只存本机");
+          startSharedSync();
+          render();
+        });
+        document.getElementById("shared-sync-now").addEventListener("click", function () { syncSharedNow(); });
+        document.getElementById("gemini-key").addEventListener("change", function () {
+          lsSetRaw("caipu_gemini_key", this.value.trim());
+          toast(this.value.trim() ? "Gemini key 已存到这台手机" : "Gemini key 已清除");
+        });
+        document.getElementById("gh-token").addEventListener("change", function () {
+          lsSetRaw("gh_token", this.value.trim());
+          toast("token 已存到这台手机");
+        });
+        document.getElementById("btn-sync").addEventListener("click", function () { syncToGitHub(this); });
+        document.getElementById("btn-export").addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), shared: stateForUpload() }, null, 2)],
+            { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "recipes-backup-" + todayStr(0) + ".json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        });
+        document.getElementById("import-file").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(String(reader.result || ""));
+              var incoming = data.shared || data;
+              var m = mergeShared(shared, incoming);
+              shared = m.state;
+              saveShared(); applySharedToLegacy();
+              scheduleSharedPush();
+              toast("备份已导入合并");
+              render();
+            } catch (err) {
+              toast("这个文件读不懂，确认是导出的备份 JSON");
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
       /* ================= tab bar + init ================= */
       tabbar.querySelectorAll("button").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -1149,6 +2152,7 @@
       });
       render();
       loadRemoteData();
+      startSharedSync();
     </script>
     <script>
       if ("serviceWorker" in navigator) {
